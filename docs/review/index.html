@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>English Oak · 4K review</title>
+<meta name="description" content="Compare four survey views of the English Oak before and after refinement, inspect the root and leaf details, and download the 4K Cycles renders.">
+<meta name="theme-color" content="#f7f6ee">
+<style>
+  :root {
+    --paper: #f7f6ee;
+    --ink: #172d23;
+    --soft: #536050;
+    --accent: #556637;
+    --rule: #ced2c3;
+    --serif: Georgia, 'Times New Roman', serif;
+    --gutter: clamp(20px, 4vw, 80px);
+    --section: clamp(52px, 6.6vw, 108px);
+  }
+  * { box-sizing: border-box }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.55 'Segoe UI', system-ui, sans-serif }
+  ::selection { background: #d5e5ae; color: #122417 }
+  h1,h2,p,figure,dl,dd { margin: 0 }
+  h1,h2 { font-family: var(--serif); font-weight: 400; letter-spacing: -.052em; line-height: .98; text-wrap: balance }
+  h1 { font-size: clamp(76px, 7.3vw, 130px); margin: 18px 0 22px }
+  h1 span { display: block; font-style: italic; color: var(--accent) }
+  h2 { font-size: clamp(40px, 4.5vw, 78px); margin: 16px 0 22px }
+  a { color: inherit; text-underline-offset: .28em; text-decoration-thickness: 1px }
+  a:hover { color: var(--accent) }
+  a:focus-visible, .compare:has(input:focus-visible) { outline: 3px solid var(--accent); outline-offset: 5px }
+  img { display: block; width: 100%; height: auto; background: #e0e1d7 }
+  .wrap { width: min(100% - 2 * var(--gutter), 1580px); margin-inline: auto }
+  .line, .brand, nav, .links { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 26px }
+  .line { justify-content: space-between }
+  header { border-bottom: 1px solid var(--rule); padding-block: 20px }
+  .brand { font: 23px var(--serif); letter-spacing: -.04em; gap: 9px; text-decoration: none }
+  nav, .links { font-size: 14px; font-weight: 600 }
+  nav a { text-decoration: none }
+  nav a:hover { text-decoration: underline }
+  .eyebrow, .scene { font: 600 12px/1.4 'Segoe UI', system-ui, sans-serif; text-transform: uppercase; letter-spacing: .14em; color: var(--accent) }
+  .spread { display: grid; align-items: center; gap: clamp(30px, 4.5vw, 80px); grid-template-columns: minmax(260px, 28fr) minmax(0, 72fr); padding-block: var(--section) }
+  .intro { grid-template-areas: "title tree" "specs tree"; row-gap: 28px; padding-top: clamp(30px, 4vw, 72px) }
+  .title { grid-area: title; align-self: end }
+  .hero { grid-area: tree }
+  .specs { grid-area: specs; align-self: start }
+  .summary { max-width: 38ch; color: var(--soft); text-wrap: pretty; font-size: clamp(16px, 1.12vw, 19px) }
+  .links { margin-top: 24px }
+  .files { gap: 12px 20px }
+  .files a:first-child { display: inline-block; padding: 12px 20px; background: var(--ink); color: var(--paper); text-decoration: none }
+  .files a:first-child:hover { background: var(--accent) }
+  .photo { display: block; text-decoration: none; cursor: zoom-in }
+  .photo:hover img { outline: 2px solid var(--accent); outline-offset: -2px }
+  figcaption { color: var(--soft); font-size: 14px; margin-top: 13px }
+  .caption { display: flex; align-items: baseline; justify-content: space-between; gap: 6px 24px; flex-wrap: wrap }
+  .caption strong { font: 400 clamp(21px, 2vw, 30px)/1.2 var(--serif); color: var(--ink); letter-spacing: -.025em }
+  .links:not(.files) a::after { content: ' ↗'; display: inline-block; margin-left: .38em; text-decoration: none; font-family: sans-serif }
+  .caption a[download]::after { content: ' ↓'; display: inline-block; margin-left: .35em }
+  .studio { background: #192f25; color: var(--paper); --ink: #f7f6ee; --accent: #c8dd9a; --soft: #d0d8cb }
+  .instructions { color: var(--soft); font-size: 14px; margin-top: 24px; max-width: 30ch }
+  .compare { aspect-ratio: 16/9; --divider: 50%; position: relative; isolation: isolate; overflow: hidden; user-select: none; background: #e0e1d7 }
+  .compare img { pointer-events: none; position: absolute; inset: 0; height: 100% }
+
+  .compare input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; cursor: ew-resize; opacity: 0; touch-action: pan-y }
+  .divider { position: absolute; left: var(--divider); top: 0; bottom: 0; width: 2px; background: #fff; transform: translateX(-50%); pointer-events: none; box-shadow: 0 0 4px #0005 }
+  .divider svg { display: block; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); filter: drop-shadow(0 1px 3px #0004) }
+  .details { padding-block: var(--section) }
+  .details h2 { margin-bottom: .75em }
+  .plates { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 4vw, 60px) clamp(22px, 2.5vw, 42px) }
+  .plates img { aspect-ratio: auto 16/9 }
+  .study { background: #e7eada }
+  .controls { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 24px }
+  .controls button { font: inherit; font-size: 14px; font-weight: 600; padding: 9px 15px; background: transparent; border: 1px solid var(--accent); color: var(--ink); cursor: pointer }
+  .controls button:hover, .controls button[aria-pressed=true] { background: var(--accent); color: #192f25 }
+  .controls button:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px }
+  .studio .spread + .spread { border-top: 1px solid #466152 }
+  .compare .layer { position: absolute; inset: 0; overflow: hidden }
+  .compare .layer + .layer { clip-path: inset(0 0 0 var(--divider)) }
+  .compare.enlarged img { transform: scale(2.8); transform-origin: var(--focus) }
+  .full { grid-column: 1 / -1; width: min(100%, 1050px); justify-self: center }
+  .intro .files { margin-top: 0 }
+  .intro .links a { padding-block: 10px }
+  .study .summary { margin: -10px 0 32px; max-width: 58ch }
+  .caption .angle { font-variant-numeric: tabular-nums }
+  .survey-link { line-height: 1.5; max-width: 28ch }
+  footer { padding-block: 36px; font-size: 14px }
+  footer .links { margin: 0 }
+  @media(max-width: 940px) {
+    .spread { grid-template-columns: 1fr; gap: 26px }
+    .intro { grid-template-areas: "title" "tree" "specs" }
+    h1 { font-size: clamp(50px, 11vw, 85px); margin: 10px 0 14px }
+    h1 span { display: inline }
+    .summary, .instructions { max-width: 62ch }
+    .instructions { margin-top: 14px }
+    .links { margin-top: 18px }
+    footer .links { margin-top: 0 }
+  }
+  @media(max-width: 640px) {
+
+    .plates { grid-template-columns: 1fr }
+    nav, .links { gap: 8px 18px; font-size: 13px }
+    figcaption { font-size: 13px; margin-top: 10px }
+    .divider svg { width: 38px; height: 38px }
+    .caption { column-gap: 14px }
+    .caption .angle { display: none }
+    .scene, .eyebrow { font-size: 11px; letter-spacing: .11em }
+  }
+  @media print {
+    header nav, .links, .controls, input, .instructions, .divider svg { display: none }
+    figure { break-inside: avoid }
+    .studio { color: #172d23; --soft: #536050; --accent: #536050; background: white }
+  }
+</style>
+</head>
+<body id="top">
+<header class="wrap line">
+  <a href="../index.html" class="brand">
+    <svg viewBox="0 0 40 42" width="32" height="34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <g transform="rotate(28 20 21)">
+        <path d="M20 36c-4-4-8-3-10-7-2-4 4-3 2-6-1-2-7-3-6-8 1-4 7 2 7-1 0-4-5-7 0-9 3-1 4 3 5 1 1-1 2-5 5-4 4 2 0 8 2 8 2 1 4-4 7-1 3 4-5 8-4 10 2 1 6-2 6 2 1 4-8 5-8 7 0 2 5-1 4 2-1 4-7 3-10 6Z" fill="#d8e1ba"/>
+        <path d="M19 41Q21 26 20 10m0 11-5-4m5 11 7-6m-7 9-5-4m5-13 2-2"/>
+      </g>
+    </svg>
+    TreeGen Native
+  </a>
+  <nav aria-label="Review">
+    <a href="../index.html">Gallery</a>
+    <a href="#forks_06">Before and after</a>
+    <a href="#details">Details</a>
+    <a href="#roots">Roots</a>
+    <a href="https://github.com/SamG-Coder/English-Oak/blob/main/Oak/Final/README.md">Review notes</a>
+  </nav>
+</header>
+<main>
+  <section class="wrap spread intro" aria-labelledby="title">
+    <div class="title">
+      <p class="eyebrow">4K review &nbsp; / &nbsp; Seed 5221</p>
+      <h1 id="title">English <span>Oak</span></h1>
+      <p class="summary">Four camera positions from the original survey show how the branches and roots changed. The sliders use JPEG previews. Download each pair of 4K PNGs to inspect the full detail.</p>
+    </div>
+    <figure class="hero">
+      <a class="photo" href="field.jpg"><img style="aspect-ratio:16/9" fetchpriority="high" src="field.jpg" alt="Final English Oak in the meadow under a bright summer sky."></a>
+      <figcaption class="caption"><span class="scene">Meadow &nbsp; / &nbsp; Cycles</span><a href="https://github.com/SamG-Coder/English-Oak/releases/download/v1.0.0/field.png" download>4K PNG</a></figcaption>
+    </figure>
+    <div class="specs">
+      <div class="links files">
+        <a href="https://github.com/SamG-Coder/English-Oak/releases/download/v1.0.0/English-Oak.blend" download>Blender scene ↓</a>
+        <a href="https://github.com/SamG-Coder/English-Oak/releases/download/v1.0.0/English-Oak.glb" download>Tree only · GLB ↓</a>
+      </div>
+      <div class="links survey-link"><a href="../orbit/index.html">Explore all 81 survey views in 360°</a></div>
+    </div>
+  </section>
+  <div class="studio">
+    <section class="wrap spread" id="forks_06" aria-labelledby="forks_06-title">
+      <div>
+        <p class="eyebrow">Forks 06 &nbsp; / &nbsp; 180°</p>
+        <h2 id="forks_06-title">Drooping branch</h2>
+        <p class="summary">Follow the lowest limb to the right. The descending fork now tapers earlier and keeps a little more wood where the shoot turns back.</p>
+        <p class="instructions" id="forks_06-help" hidden>Drag the divider or use the arrow keys to compare the two renders.</p>
+        <div class="controls"><button type="button" id="forks_06-pair-zoom" aria-controls="forks_06-pair" aria-pressed="false" hidden>Enlarge drooping branch ×2.8</button></div>
+      </div>
+      <figure>
+        <div id="forks_06-pair" class="compare" style="--focus:100% 100%">
+          <div class="layer"><img loading="lazy" src="../orbit/preview/forks_06.jpg" alt="Survey view of the tip of the low branch at the lower right."></div>
+          <div class="layer"><img loading="lazy" src="forks_06.jpg" alt="Final view of the tip of the low branch at the lower right."></div>
+          <input type="range" hidden value="50" min="0" max="100" aria-label="Falling branch comparison" aria-describedby="forks_06-help">
+        </div>
+        <figcaption class="caption">
+          <a href="https://github.com/SamG-Coder/English-Oak/releases/download/v1.0.0/forks_06.png" download aria-label="Before, drooping branch, survey PNG in 4K">Before · PNG</a>
+          <span class="angle">3840 × 2160</span>
+          <a href="https://github.com/SamG-Coder/English-Oak/releases/download/v1.0.0/final-forks_06.png" download aria-label="After, drooping branch, final PNG in 4K">After · PNG</a>
+        </figcaption>
+      </figure>
+    </section>
+    <section class="wrap spread" id="forks_09" aria-labelledby="forks_09-title">
+      <div>
+        <p class="eyebrow">Forks 09 &nbsp; / &nbsp; 270°</p>
+        <h2 id="forks_09-title">Branch collar</h2>
+        <p class="summary">At the left of the frame, a horizontal branch meets a larger limb. The wider collar softens the abrupt step at their junction.</p>
+        <p class="instructions" id="forks_09-help" hidden>Drag the divider or use the arrow keys to compare the two renders.</p>
+        <div class="controls"><button type="button" id="forks_09-pair-zoom" aria-controls="forks_09-pair" aria-pressed="false" hidden>Enlarge branch collar ×2.8</button></div>
+      </div>
+      <figure>
+        <div id="forks_09-pair" class="compare" style="--focus:22% 34%">
+          <div class="layer"><img loading="lazy" src="../orbit/preview/forks_09.jpg" alt="Survey view of the junction of the horizontal branch and the larger upright limb."></div>
+          <div class="layer"><img loading="lazy" src="forks_09.jpg" alt="Final view of the junction of the horizontal branch and the larger upright limb."></div>
+          <input type="range" hidden value="50" min="0" max="100" aria-label="Branch collar comparison" aria-describedby="forks_09-help">
+        </div>
+        <figcaption class="caption">
+          <a href="https://github.com/SamG-Coder/English-Oak/releases/download/v1.0.0/forks_09.png" download aria-label="Before, branch collar, survey PNG in 4K">Before · PNG</a>
+          <span class="angle">3840 × 2160</span>
+          <a href="https://github.com/SamG-Coder/English-Oak/releases/download/v1.0.0/final-forks_09.png" download aria-label="After, branch collar, final PNG in 4K">After · PNG</a>
+        </figcaption>
+      </figure>
+    </section>
+    <section class="wrap spread" id="roots_10" aria-labelledby="roots_10-title">
+      <div>
+        <p class="eyebrow">Roots 10 &nbsp; / &nbsp; 300°</p>
+        <h2 id="roots_10-title">Root flare</h2>
+        <p class="summary">Look at the front root where it splits near the ground. The bark ridges now follow the smaller root more closely.</p>
+        <p class="instructions" id="roots_10-help" hidden>Drag the divider or use the arrow keys to compare the two renders.</p>
+        <div class="controls"><button type="button" id="roots_10-pair-zoom" aria-controls="roots_10-pair" aria-pressed="false" hidden>Enlarge root flare ×2.8</button></div>
+      </div>
+      <figure>
+        <div id="roots_10-pair" class="compare" style="--focus:36% 100%">
+          <div class="layer"><img loading="lazy" src="../orbit/preview/roots_10.jpg" alt="Survey view of the large forked root in the foreground."></div>
+          <div class="layer"><img loading="lazy" src="roots_10.jpg" alt="Final view of the large forked root in the foreground."></div>
+          <input type="range" hidden value="50" min="0" max="100" aria-label="Root flare comparison" aria-describedby="roots_10-help">
+        </div>
+        <figcaption class="caption">
+          <a href="https://github.com/SamG-Coder/English-Oak/releases/download/v1.0.0/roots_10.png" download aria-label="Before, root flare, survey PNG in 4K">Before · PNG</a>
+          <span class="angle">3840 × 2160</span>
+          <a href="https://github.com/SamG-Coder/English-Oak/releases/download/v1.0.0/final-roots_10.png" download aria-label="After, root flare, final PNG in 4K">After · PNG</a>
+        </figcaption>
+      </figure>
+    </section>
+    <section class="wrap spread" id="roots_11" aria-labelledby="roots_11-title">
+      <div>
+        <p class="eyebrow">Roots 11 &nbsp; / &nbsp; 330°</p>
+        <h2 id="roots_11-title">Side roots</h2>
+        <p class="summary">From a second angle, two smaller roots emerge beside the main one. Compare the moss and the direction of the grain across those seams.</p>
+        <p class="instructions" id="roots_11-help" hidden>Drag the divider or use the arrow keys to compare the two renders.</p>
+        <div class="controls"><button type="button" id="roots_11-pair-zoom" aria-controls="roots_11-pair" aria-pressed="false" hidden>Enlarge side roots ×2.8</button></div>
+      </div>
+      <figure>
+        <div id="roots_11-pair" class="compare" style="--focus:73% 99%">
+          <div class="layer"><img loading="lazy" src="../orbit/preview/roots_11.jpg" alt="Survey view of the side roots at the base of the trunk."></div>
+          <div class="layer"><img loading="lazy" src="roots_11.jpg" alt="Final view of the side roots at the base of the trunk."></div>
+          <input type="range" hidden value="50" min="0" max="100" aria-label="Side roots comparison" aria-describedby="roots_11-help">
+        </div>
+        <figcaption class="caption">
+          <a href="https://github.com/SamG-Coder/English-Oak/releases/download/v1.0.0/roots_11.png" download aria-label="Before, side roots, survey PNG in 4K">Before · PNG</a>
+          <span class="angle">3840 × 2160</span>
+          <a href="https://github.com/SamG-Coder/English-Oak/releases/download/v1.0.0/final-roots_11.png" download aria-label="After, side roots, final PNG in 4K">After · PNG</a>
+        </figcaption>
+      </figure>
+    </section>
+  </div>
+  <section id="details" class="wrap details" aria-labelledby="details-title">
+    <p class="eyebrow">Five close views &nbsp; / &nbsp; Cycles</p>
+    <h2 id="details-title">Surface details</h2>
+    <div class="plates">
+      <figure>
+        <a class="photo" href="moss.jpg"><img loading="lazy" decoding="async" src="moss.jpg" alt="A close view of moss on the bark."></a>
+        <figcaption class="caption"><strong>Moss</strong><a href="https://github.com/SamG-Coder/English-Oak/releases/download/v1.0.0/final-moss.png" download aria-label="Moss, download 4K PNG">4K PNG</a></figcaption>
+      </figure>
+      <figure>
+        <a class="photo" href="knot.jpg"><img loading="lazy" decoding="async" src="knot.jpg" alt="Bark grain around a knot in the wood."></a>
+        <figcaption class="caption"><strong>Knot</strong><a href="https://github.com/SamG-Coder/English-Oak/releases/download/v1.0.0/final-knot.png" download aria-label="Knot, download 4K PNG">4K PNG</a></figcaption>
+      </figure>
+      <figure>
+        <a class="photo" href="sunny.jpg"><img loading="lazy" decoding="async" src="sunny.jpg" alt="Lobes and veins in direct sunlight."></a>
+        <figcaption class="caption"><strong>Sunlit leaves</strong><a href="https://github.com/SamG-Coder/English-Oak/releases/download/v1.0.0/final-sunny.png" download aria-label="Sunlit leaves, download 4K PNG">4K PNG</a></figcaption>
+      </figure>
+      <figure>
+        <a class="photo" href="underside.jpg"><img loading="lazy" decoding="async" src="underside.jpg" alt="The undersides of the oak leaves."></a>
+        <figcaption class="caption"><strong>Leaf undersides</strong><a href="https://github.com/SamG-Coder/English-Oak/releases/download/v1.0.0/final-underside.png" download aria-label="Leaf undersides, download 4K PNG">4K PNG</a></figcaption>
+      </figure>
+      <figure class="full">
+        <a class="photo" href="acorns.jpg"><img loading="lazy" decoding="async" src="acorns.jpg" alt="Green acorns and the texture of their cups."></a>
+        <figcaption class="caption"><strong>Acorns</strong><a href="https://github.com/SamG-Coder/English-Oak/releases/download/v1.0.0/final-acorns.png" download aria-label="Acorns, download 4K PNG">4K PNG</a></figcaption>
+      </figure>
+    </div>
+  </section>
+  <section class="study" id="roots" aria-labelledby="roots-title">
+    <div class="wrap details">
+      <p class="eyebrow">Four views &nbsp; / &nbsp; Cycles</p>
+      <h2 id="roots-title">Roots from above</h2>
+      <p class="summary">Trace each root from the base of the trunk to the point where it passes below ground.</p>
+      <div class="plates">
+      <figure>
+        <a class="photo" href="footprint_00.jpg"><img loading="lazy" decoding="async" src="footprint_00.jpg" alt="Oblique view 1 of the trunk base and surrounding roots."></a>
+        <figcaption class="caption"><strong>Root view 01</strong><a href="https://github.com/SamG-Coder/English-Oak/releases/download/v1.0.0/final-footprint_00.png" download aria-label="Root view 01, download 4K PNG">4K PNG</a></figcaption>
+      </figure>
+      <figure>
+        <a class="photo" href="footprint_01.jpg"><img loading="lazy" decoding="async" src="footprint_01.jpg" alt="Oblique view 2 of the trunk base and surrounding roots."></a>
+        <figcaption class="caption"><strong>Root view 02</strong><a href="https://github.com/SamG-Coder/English-Oak/releases/download/v1.0.0/final-footprint_01.png" download aria-label="Root view 02, download 4K PNG">4K PNG</a></figcaption>
+      </figure>
+      <figure>
+        <a class="photo" href="footprint_02.jpg"><img loading="lazy" decoding="async" src="footprint_02.jpg" alt="Oblique view 3 of the trunk base and surrounding roots."></a>
+        <figcaption class="caption"><strong>Root view 03</strong><a href="https://github.com/SamG-Coder/English-Oak/releases/download/v1.0.0/final-footprint_02.png" download aria-label="Root view 03, download 4K PNG">4K PNG</a></figcaption>
+      </figure>
+      <figure>
+        <a class="photo" href="footprint_03.jpg"><img loading="lazy" decoding="async" src="footprint_03.jpg" alt="Oblique view 4 of the trunk base and surrounding roots."></a>
+        <figcaption class="caption"><strong>Root view 04</strong><a href="https://github.com/SamG-Coder/English-Oak/releases/download/v1.0.0/final-footprint_03.png" download aria-label="Root view 04, download 4K PNG">4K PNG</a></figcaption>
+      </figure>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="wrap line">
+  <div class="links">
+    <a href="https://github.com/SamG-Coder/English-Oak/blob/main/Oak/Final/README.md">Final review notes</a>
+    <a href="../orbit/index.html">Earlier 4K survey</a>
+    <a href="../index.html">English Oak gallery</a>
+  </div>
+  <a href="#top">Back to top ↑</a>
+</footer>
+<template id="handle">
+  <div class="divider" aria-hidden="true">
+    <svg viewBox="0 0 48 48" width="48" height="48">
+      <circle cx="24" cy="24" r="23" fill="#f7f6ee"/>
+      <path d="m19 18-6 6 6 6m10-12 6 6-6 6" fill="none" stroke="#172d23" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+</template>
+<script>
+  for (const input of document.querySelectorAll('.compare input')) {
+    const frame = input.parentElement;
+    frame.append(document.getElementById('handle').content.cloneNode(true));
+    document.getElementById(input.getAttribute('aria-describedby')).hidden = false;
+    input.hidden = false;
+    function update() {
+      const left = input.valueAsNumber;
+      frame.style.setProperty('--divider', left + '%');
+      input.setAttribute('aria-valuetext', left + '% before, ' + (100 - left) + '% after');
+    }
+    input.addEventListener('input', update);
+    update();
+    const button = document.getElementById(frame.id + '-zoom');
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      const zoomed = frame.classList.toggle('enlarged');
+      button.setAttribute('aria-pressed', String(zoomed));
+    });
+  }
+</script>
+</body>
+</html>
