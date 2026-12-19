@@ -30,3 +30,15 @@ The survey highlighted a flattened root, discontinuous bark at side-root joints,
 - [Earlier renders](Oak/renders) show the stock preset and the first detailed build. The [early meadow](Oak/reference/cycles-study.png), [ImageGen edit](Oak/reference/imagegen-study.png) and [prompt](Oak/reference/prompt.txt) document the visual study. The generated image was used for art direction only. The build generates its own geometry and textures.
 - The native library is included under its [MIT license](treegen-native/LICENSE). External photographs and papers remain with their respective rights holders.
 
+
+## Follow the corrections
+
+Open the [matched 4K review](https://samg-coder.github.io/English-Oak/review/) for four before-and-after comparisons and ten additional views of the final tree. The [review notes](Oak/Final/README.md) explain the image names and mesh checks. The [early inspection archive](https://github.com/SamG-Coder/English-Oak/releases/download/v1.0.0/Inspection-Before.zip) contains the preflight views and the earlier meadow render.
+
+Two archived builds preserve the earlier geometry. [Study-1440p.zip](https://github.com/SamG-Coder/English-Oak/releases/download/v1.0.0/Study-1440p.zip) contains the initial Blender scene, GLB, maps, renders and offline gallery. [Survey-Models.zip](https://github.com/SamG-Coder/English-Oak/releases/download/v1.0.0/Survey-Models.zip) contains the pre-correction 4K scene and GLB, capture metadata, previews and an offline viewer. Extract it into a scan subfolder of the study, then add the 81 survey PNGs there for full resolution. The file SHA256SUMS.txt in that archive applies to the survey versions only.
+
+To collect the survey PNGs with GitHub CLI, run this command from the extracted study directory.
+
+```powershell
+gh release download v1.0.0 --repo SamG-Coder/English-Oak --dir scan --pattern 'eye_*.png' --pattern 'high_*.png' --pattern 'crown_*.png' --pattern 'zenith_*.png' --pattern 'up_*.png' --pattern 'roots_*.png' --pattern 'forks_*.png'
+```

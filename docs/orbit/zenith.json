@@ -1,0 +1,56 @@
+{
+  "frame": [
+    3840,
+    2160
+  ],
+  "sensor_mm": 36,
+  "max_samples": 12,
+  "world": "Blender Z up, metres, camera looks down local -Z with +Y up",
+  "blender": "5.2.1 LTS",
+  "views": [
+    {
+      "ring": "zenith",
+      "index": 0,
+      "azimuth_deg": 0.0,
+      "name": "zenith_00",
+      "width_m": 36.8,
+      "focus": [
+        -0.3,
+        0,
+        5.55
+      ],
+      "position": [
+        -0.3,
+        0.0,
+        40.0
+      ],
+      "lens_mm": 33.701087951660156,
+      "camera_to_world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -0.30000001192092896
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          40.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    }
+  ]
+}
