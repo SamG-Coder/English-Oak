@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>English Oak</title>
+<meta name="description" content="Explore a procedural English Oak in 360°, see the leaf and bark studies, and download the Blender scene or the standalone GLB. Grown with TreeGen Native.">
+<meta name="theme-color" content="#f7f6ee">
+<meta property="og:title" content="English Oak">
+<meta property="og:description" content="A TreeGen Native oak in a summer meadow. Explore the model in 360° and download the scene.">
+<meta property="og:type" content="website">
+<style>
+  :root {
+    --paper: #f7f6ee; --ink: #172d23; --accent: #526735; --muted: #536050; --rule: #c6cebe;
+    --serif: Georgia, 'Times New Roman', serif;
+    --gap: clamp(20px,4.4vw,84px);
+    --pad: clamp(54px,6.5vw,112px);
+  }
+  * { box-sizing: border-box }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.58 'Segoe UI', system-ui, sans-serif }
+  ::selection { color: #172d23; background: #daebb3 }
+  [hidden] { display: none !important }
+  h1,h2,p,figure,dl,dd { margin: 0 }
+  h1,h2 { font: 400 4rem/.98 var(--serif); letter-spacing: -.053em; text-wrap: balance }
+  h1 { font-size: clamp(76px,8.65vw,160px); line-height: .86; margin: .19em 0 .22em -.04em }
+  h1 em { display: block; color: var(--accent); font-weight: 400 }
+  h2 { font-size: clamp(44px,4.6vw,82px); margin: 16px 0 24px }
+  a { color: inherit; text-underline-offset: .3em; text-decoration-thickness: 1px }
+  a:hover { color: var(--accent) }
+  a:focus-visible,button:focus-visible,.compare:focus-within { outline: 3px solid var(--accent); outline-offset: 5px }
+  button { color: inherit; font: inherit; border: 0; background: none; cursor: pointer }
+  svg { display: block; flex: none }
+  img { display: block; width: 100%; height: auto; background: #e1e4d8 }
+  .skip { position: absolute; top: 12px; left: 12px; z-index: 2; transform: translateY(-180%); padding: 10px 16px; background: var(--paper) }
+  .skip:focus { transform: translateY(0) }
+  .wrap { width: min(100% - 2 * var(--gap),1660px); margin-inline: auto }
+  .row,.brand,nav,.actions,.inline,.cta,.open-art { display: flex; align-items: center; gap: 10px }
+  .row { justify-content: space-between; flex-wrap: wrap }
+  header { padding-block: 20px; border-bottom: 1px solid var(--rule) }
+  .brand { text-decoration: none; font: 24px var(--serif); letter-spacing: -.04em }
+  nav { gap: clamp(18px,2.65vw,48px); flex-wrap: wrap }
+  nav a,.inline { text-decoration: none; font-size: 15px; font-weight: 600 }
+  nav a:hover,.inline:hover { text-decoration: underline }
+  .inline { display: inline-flex; gap: 6px }
+  .tag { font-size: 12px; line-height: 1.5; font-weight: 650; text-transform: uppercase; letter-spacing: .15em; color: var(--accent) }
+  .tag::before { content: ""; display: inline-block; width: 26px; height: 1px; background: currentColor; vertical-align: .32em; margin-right: 12px }
+  .lede { max-width: 42ch; color: var(--muted); font-size: clamp(16px,1.12vw,20px); text-wrap: pretty }
+  .hero { display: grid; grid-template-columns: 30fr 70fr; grid-template-areas: "title tree" "intro tree"; gap: 0 var(--gap); padding-block: clamp(28px,3.5vw,66px) }
+  .hero-title { grid-area: title; align-self: end }
+  .hero-view { position: relative; grid-area: tree; align-self: center }
+  .hero-intro { grid-area: intro; align-self: start }
+  .hero-view img { aspect-ratio: 16/9 }
+  .render { position: absolute; bottom: 0; inset-inline: 0; isolation: isolate; padding: 48px clamp(14px,1.8vw,34px) 18px; color: white; background: linear-gradient(transparent,rgba(15,26,12,.62)); font-size: 14px; pointer-events: none }
+  .render a { color: white; pointer-events: auto }
+  .actions { flex-wrap: wrap; gap: 14px clamp(14px,1.5vw,28px); margin-top: 28px }
+  .cta { width: fit-content; padding: 14px 20px; font-size: 16px; line-height: 1.4; background: var(--ink); color: var(--paper); text-decoration: none; font-weight: 600; gap: 12px; border-radius: 3px }
+  .cta:hover { background: var(--accent); color: white }
+  .metrics { display: grid; grid-template-columns: 1fr 1.6fr 1fr .9fr; padding-block: clamp(24px,2.7vw,48px); border-top: 1px solid var(--rule); gap: 20px }
+  .metrics div { display: grid; align-content: start; gap: 6px }
+  .metrics dt { color: var(--muted); font-size: 14px }
+  .metrics dd { font: clamp(26px,2.8vw,52px)/1.2 var(--serif); letter-spacing: -.035em }
+  .dark { background: #192f25; color: var(--paper); --ink: #f7f6ee; --accent: #c7de98; --muted: #d0dacf; --rule: #536556 }
+  .section { padding-block: var(--pad) }
+  .spread { display: grid; grid-template-columns: minmax(270px, 31fr) minmax(0, 69fr); gap: var(--gap); align-items: center }
+  .spread .inline { margin-top: 22px; text-decoration: underline }
+  .note { font-size: 14px; color: var(--muted); max-width: 65ch; margin-top: 18px; text-wrap: pretty }
+  .caption { margin-top: 14px; color: var(--muted); font-size: 14px }
+  .caption strong { font: 400 clamp(21px,2vw,34px)/1.2 var(--serif); letter-spacing: -.026em; color: var(--ink) }
+  .compare { position: relative; isolation: isolate; overflow: hidden; user-select: none; --divide: 50%; aspect-ratio: 16/9; background: #e1e4d8 }
+  .compare img { pointer-events: none; position: absolute; inset: 0; height: 100%; object-fit: cover }
+  .compare img + img { clip-path: inset(0 0 0 var(--divide)) }
+  .compare input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; cursor: ew-resize; opacity: 0; touch-action: pan-y }
+  .divider { position: absolute; left: var(--divide); top: 0; bottom: 0; width: 2px; background: #fff; transform: translateX(-50%); pointer-events: none; box-shadow: 0 0 4px #0006 }
+  .divider svg { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); filter: drop-shadow(0 1px 3px #0005) }
+  .details .row.head { align-items: end; margin-bottom: clamp(26px,3.2vw,56px) }
+  .head h2 { margin-bottom: 0 }
+  .details .lede { max-width: 47ch }
+  .plates { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(32px,3.4vw,60px) clamp(24px,2.6vw,46px) }
+  .photo { display: block; position: relative; cursor: zoom-in }
+  .photo img { aspect-ratio: 16/9 }
+  .photo:hover img { outline: 2px solid var(--accent); outline-offset: -2px }
+  .open-art { text-decoration: none }
+  .open-art:hover span { text-decoration: underline }
+  .full { grid-column: 1/-1; justify-self: center; width: min(100%,1100px) }
+  .science { background: #e7ebdb }
+  .science .spread { grid-template-columns: 4fr 5fr }
+  table { width: 100%; font-variant-numeric: tabular-nums; border-collapse: collapse }
+  th,td { text-align: right; padding: 16px 4px; border-bottom: 1px solid #afb9a6 }
+  th:first-child { text-align: left }
+  thead th { color: var(--muted); font-size: 14px }
+  tbody th { font-weight: 500 }
+  tbody td:first-of-type { font-weight: 650 }
+  .art .compare { aspect-ratio: 3/2 }
+  .files { display: grid; grid-template-columns: 4fr 5fr }
+  .asset { display: grid; align-items: center; grid-template-columns: 1fr auto auto; gap: 4px 22px; padding: 20px 0; border-top: 1px solid var(--rule); text-decoration: none }
+  .asset:last-child { border-bottom: 1px solid var(--rule) }
+  .asset b { font: 400 clamp(23px,1.9vw,36px)/1.25 var(--serif); letter-spacing: -.018em }
+  .asset small { grid-column: 1; color: var(--muted); font-size: 14px }
+  .asset .tag { grid-area: 1/2/3/3 }
+  .asset .tag:before { display: none }
+  .asset svg { grid-area: 1/3/3/4 }
+  footer { padding-block: 24px 32px; color: var(--muted); font-size: 14px }
+  footer .inline { font-size: 14px }
+  dialog { width: min(calc(100% - 24px),1680px); padding: 0; border: 0; color: #f7f6ee; --accent: #d0ec9f; background: #122319 }
+  dialog::backdrop { background: #0b160fe8 }
+  dialog img { width: 100%; height: auto; max-height: 78vh; max-height: 78dvh; object-fit: contain; background: #122319 }
+  dialog .row { padding: 10px 18px }
+  dialog button { display: grid; place-items: center; width: 44px; height: 44px }
+  dialog button:hover { color: var(--accent) }
+  dialog .actions { gap: 6px; margin: 0 }
+  dialog a { font-size: 14px }
+  body:has(dialog[open]) { overflow: hidden }
+  @media(max-width:1120px) {
+    .hero { grid-template-columns: minmax(240px,30fr) minmax(0,70fr); column-gap: 3vw }
+    .actions { margin-top: 18px }
+    .cta { padding: 12px 16px; font-size: 15px }
+    .tag { font-size: 11px }
+  }
+  @media(max-width:940px) {
+    .hero { grid-template-columns: 1fr; grid-template-areas: "title" "tree" "intro" }
+    .hero-intro { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; margin-top: 22px }
+    .hero-intro .actions { margin: 0 }
+    .hero-intro .lede { max-width: 54ch }
+    h1 { font-size: clamp(58px,10.5vw,96px); margin: .22em 0 .32em }
+    h1 em { display: inline }
+    .spread,.science .spread { grid-template-columns: minmax(0,1fr); gap: 28px }
+    .lede,.details .lede { max-width: 60ch }
+    .head { gap: 20px }
+    .spread .inline { margin-top: 14px }
+    .metrics { grid-template-columns: 1fr 1.4fr }
+    .metrics dd { font-size: clamp(24px,4.8vw,40px) }
+    .brand { font-size: 21px }
+    nav a,nav .inline { font-size: 14px }
+    header { padding-block: 16px }
+  }
+  @media(max-width:700px) {
+    header.row { gap: 14px }
+    nav { width: 100%; gap: 8px; justify-content: space-between }
+    nav a,nav .inline { font-size: 13px }
+    .plates { grid-template-columns: minmax(0,1fr) }
+    .render { font-size: 12px; padding: 27px 12px 10px }
+    .render .inline { font-size: 12px }
+    .hero-view { margin-inline: calc(-1 * var(--gap)) }
+    .asset { column-gap: 12px }
+    .metrics dt,.caption { font-size: 13px }
+    .divider svg { width: 38px; height: 38px }
+    th,td { font-size: 14px; padding: 12px 2px }
+    thead th { font-size: 13px }
+    dialog .row { padding: 8px 10px; gap: 0 }
+    dialog button { width: 38px }
+    dialog .actions { gap: 2px }
+    dialog a { font-size: 13px }
+  }
+  @media(max-width:390px) {
+    .brand { font-size: 20px }
+    nav a,nav .inline { font-size: 12px }
+    nav .inline svg { display: none }
+    .metrics dd { font-size: 22px }
+    .metrics { gap: 14px }
+    .asset small { font-size: 13px }
+    th,td,thead th { font-size: 12px }
+  }
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to the oak</a>
+<header class="wrap row">
+  <a href="#top" class="brand">
+    <svg viewBox="0 0 40 42" width="32" height="34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <g transform="rotate(28 20 21)">
+        <path d="M20 36c-4-4-8-3-10-7-2-4 4-3 2-6-1-2-7-3-6-8 1-4 7 2 7-1 0-4-5-7 0-9 3-1 4 3 5 1 1-1 2-5 5-4 4 2 0 8 2 8 2 1 4-4 7-1 3 4-5 8-4 10 2 1 6-2 6 2 1 4-8 5-8 7 0 2 5-1 4 2-1 4-7 3-10 6Z" fill="#d8e1ba"/>
+        <path d="M19 41Q21 26 20 10m0 11-5-4m5 11 7-6m-7 9-5-4m5-13 2-2"/>
+      </g>
+    </svg>
+    TreeGen Native
+  </a>
+  <nav aria-label="Main">
+    <a href="#details">Details</a>
+    <a href="#research">Research</a>
+    <a href="#downloads">Downloads</a>
+    <a class="inline" href="https://github.com/SamG-Coder/English-Oak">GitHub <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+  </nav>
+</header>
+<main id="main">
+  <section class="hero wrap" aria-labelledby="title">
+    <div class="hero-title">
+      <p class="tag">Summer &nbsp; / &nbsp; Seed 5221</p>
+      <h1 id="title">English <em>Oak</em></h1>
+    </div>
+    <figure class="hero-view">
+      <a class="photo" href="images/field.jpg"><img fetchpriority="high" src="images/field.jpg" alt="A broad, uneven crown above a leaning trunk casts a long shadow over meadow grass."></a>
+      <figcaption class="render row">
+        <span>Meadow · 4K render preview</span>
+        <a class="inline" href="https://github.com/SamG-Coder/English-Oak/releases/download/v1.0.0/field.png" download>4K PNG <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 17v4h16v-4"/></svg></a>
+      </figcaption>
+    </figure>
+    <div class="hero-intro">
+      <p class="lede">One open-grown tree, from the moss at its roots to the last leaf on each shoot. Grown with TreeGen Native and rendered in Blender Cycles.</p>
+      <div class="actions">
+        <a class="cta" href="orbit/index.html"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8C-2 10 0 17 12 17s14-7 6-9m-8 6 3 3-3 3M8 6a4 4 0 1 0 8 0 4 4 0 1 0-8 0"/></svg> Explore in 360°</a>
+        <a class="inline" href="#downloads">Get the model <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a>
+      </div>
+    </div>
+  </section>
+  <dl class="wrap metrics" aria-label="Measured model dimensions and counts">
+    <div><dt>Height</dt><dd>11.44 m</dd></div>
+    <div><dt>Crown spread</dt><dd>15.73 × 17.00 m</dd></div>
+    <div><dt>Leaves</dt><dd>189,731</dd></div>
+    <div><dt>Acorns</dt><dd>88</dd></div>
+  </dl>
+  <section class="dark section" aria-labelledby="studio-title">
+    <div class="wrap spread">
+      <div>
+        <p class="tag">Studio study &nbsp; / &nbsp; 1440p</p>
+        <h2 id="studio-title">One seed, two forms</h2>
+        <p class="lede">The same seed produced a balanced tree and a broad, low oak. These early studio renders use the same camera and light so you can follow the changes in the main forks and crown.</p>
+        <p hidden class="note" id="studio-tip">Drag the divider or use the arrow keys to compare.</p>
+        <a class="inline" href="orbit/index.html">See the tree from all sides <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+      </div>
+      <figure>
+        <div class="compare">
+          <img loading="lazy" src="images/original.jpg" alt="The original balanced preset rendered in the studio.">
+          <img loading="lazy" src="images/portrait.jpg" alt="The modified oak rendered from the same camera.">
+          <input type="range" min="0" max="100" value="50" hidden aria-label="Studio comparison" aria-describedby="studio-tip">
+          <div class="divider" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="48" height="48">
+              <circle cx="24" cy="24" r="23" fill="#f7f6ee"/>
+              <path d="m19 18-6 6 6 6m10-12 6 6-6 6" fill="none" stroke="#172d23" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+        <figcaption class="row caption">
+          <a href="images/original.jpg">Balanced preset</a>
+          <a href="images/portrait.jpg">Summer oak</a>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+  <section class="wrap details section" id="details" aria-labelledby="details-title">
+    <div class="row head">
+      <div>
+        <p class="tag">Detail studies &nbsp; / &nbsp; 1440p</p>
+        <h2 id="details-title">Root to crown</h2>
+      </div>
+      <p class="lede">Five early Cycles renders show how light catches the bark ridges and passes through the thin leaf blades. These views predate the final 4K inspection.</p>
+    </div>
+    <div class="plates">
+      <figure>
+        <a class="photo" href="images/grass.jpg"><img loading="lazy" decoding="async" src="images/grass.jpg" alt="Moss follows the flared roots into the meadow grass."></a>
+        <figcaption class="row caption">
+          <strong>Root flare</strong>
+          <a class="open-art" href="images/grass.jpg" aria-label="Enlarge root flare"><span>Enlarge</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></a>
+        </figcaption>
+      </figure>
+      <figure>
+        <a class="photo" href="images/bark.jpg"><img loading="lazy" decoding="async" src="images/bark.jpg" alt="Deep furrows across the grey-brown oak bark."></a>
+        <figcaption class="row caption">
+          <strong>Weathered bark</strong>
+          <a class="open-art" href="images/bark.jpg" aria-label="Enlarge weathered bark"><span>Enlarge</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></a>
+        </figcaption>
+      </figure>
+      <figure>
+        <a class="photo" href="images/leaves.jpg"><img loading="lazy" decoding="async" src="images/leaves.jpg" alt="Sunlight on the veins and lobed edges of a leaf cluster."></a>
+        <figcaption class="row caption">
+          <strong>Summer leaves</strong>
+          <a class="open-art" href="images/leaves.jpg" aria-label="Enlarge summer leaves"><span>Enlarge</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></a>
+        </figcaption>
+      </figure>
+      <figure>
+        <a class="photo" href="images/acorns.jpg"><img loading="lazy" decoding="async" src="images/acorns.jpg" alt="Two green acorns hang from a slender stalk beneath their scaly cups."></a>
+        <figcaption class="row caption">
+          <strong>Paired acorns</strong>
+          <a class="open-art" href="images/acorns.jpg" aria-label="Enlarge paired acorns"><span>Enlarge</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></a>
+        </figcaption>
+      </figure>
+      <figure class="full">
+        <a class="photo" href="images/under.jpg"><img loading="lazy" decoding="async" src="images/under.jpg" alt="The twisting trunk opens into low branches under a canopy of sunlit leaves."></a>
+        <figcaption class="row caption">
+          <strong>Beneath the canopy</strong>
+          <a class="open-art" href="images/under.jpg" aria-label="Enlarge beneath the canopy"><span>Enlarge</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></a>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+  <section class="science section" id="research" aria-labelledby="research-title">
+    <div class="wrap spread">
+      <div>
+        <p class="tag">Field research</p>
+        <h2 id="research-title">Leaf by leaf</h2>
+        <p class="lede">The first oak had unusually long leaf stalks. Comparing the model with measurements from eleven oak populations led to a shorter stalk, from about 12 mm to 7.6 mm on average.</p>
+        <a class="inline" href="https://github.com/SamG-Coder/English-Oak/blob/main/Oak/reference/measurements.md">Read the measurements and sources <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+      </div>
+      <div>
+        <table aria-label="Modeled means and the range of published population means">
+          <thead><tr><th scope="col">Leaf trait</th><th scope="col">Model mean</th><th scope="col">Population means</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Blade length</th><td>116.2 mm</td><td>95.8–128.8 mm</td></tr>
+            <tr><th scope="row">Blade width</th><td>74.2 mm</td><td>59.8–87.6 mm</td></tr>
+            <tr><th scope="row">Stalk length</th><td>7.6 mm</td><td>4.1–9.6 mm</td></tr>
+            <tr><th scope="row">Leaf area</th><td>57.0 cm²</td><td>35.67–64.25 cm²</td></tr>
+          </tbody>
+        </table>
+        <p class="note"><a href="https://doi.org/10.5937/topola2617057K">Kesić et al. (2026), Table 3</a> reports averages for healthy, sunlit leaves in the upper canopy. The model average includes the entire crown. This comparison checks the scale of the leaves.</p>
+      </div>
+    </div>
+  </section>
+  <section class="wrap section spread art" aria-labelledby="art-title">
+    <div>
+      <p class="tag">Art direction</p>
+      <h2 id="art-title">The meadow study</h2>
+      <p class="lede">An ImageGen edit of an early Cycles render suggested denser shoot tips and smaller hedgerows on the horizon. The oak, grass and sky in the final meadow render all come from the 3D scene.</p>
+      <p class="note" id="art-tip" hidden>Drag the divider or use the arrow keys to compare the draft and its edit.</p>
+    </div>
+      <figure>
+        <div class="compare">
+          <img loading="lazy" src="images/cycles-study.jpg" alt="Early render of the oak in a meadow.">
+          <img loading="lazy" src="images/imagegen-study.jpg" alt="An ImageGen edit of the draft with fuller shoots and distant hedgerows.">
+          <input type="range" min="0" max="100" value="50" hidden aria-label="Art direction comparison" aria-describedby="art-tip">
+          <div class="divider" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="48" height="48">
+              <circle cx="24" cy="24" r="23" fill="#f7f6ee"/>
+              <path d="m19 18-6 6 6 6m10-12 6 6-6 6" fill="none" stroke="#172d23" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+        <figcaption class="row caption">
+          <a href="images/cycles-study.jpg">Cycles draft</a>
+          <a href="images/imagegen-study.jpg">ImageGen edit</a>
+        </figcaption>
+      </figure>
+  </section>
+  <section class="dark section" id="downloads" aria-labelledby="downloads-title">
+    <div class="wrap spread files">
+      <div>
+        <p class="tag">Release &nbsp; / &nbsp; v1.0.0</p>
+        <h2 id="downloads-title">Downloads</h2>
+        <p class="lede">Open the complete scene in Blender or bring the tree into another project as a GLB. The detailed mesh contains 7.13 million triangles.</p>
+        <a class="inline" href="https://github.com/SamG-Coder/English-Oak">Source code on GitHub <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+      </div>
+      <div>
+        <a class="asset" href="https://github.com/SamG-Coder/English-Oak/releases/download/v1.0.0/English-Oak.blend" download>
+          <b>Blender scene</b><small>Editable oak, meadow and lighting · 464 MB</small><span class="tag">Blend</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 17v4h16v-4"/></svg>
+        </a>
+        <a class="asset" href="https://github.com/SamG-Coder/English-Oak/releases/download/v1.0.0/English-Oak.glb" download>
+          <b>Standalone tree</b><small>Geometry and embedded textures · 507 MB</small><span class="tag">GLB</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 17v4h16v-4"/></svg>
+        </a>
+        <a class="asset" href="https://github.com/SamG-Coder/English-Oak/releases/download/v1.0.0/field.png" download>
+          <b>Meadow render</b><small>3840 × 2160 pixels</small><span class="tag">PNG</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 17v4h16v-4"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="wrap row">
+  <span>TreeGen Native &nbsp; / &nbsp; English Oak</span>
+  <a class="inline" href="#top">Back to top <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4m-6 6 6-6 6 6"/></svg></a>
+</footer>
+<dialog id="lightbox" aria-labelledby="lightbox-title">
+  <div class="row">
+    <strong id="lightbox-title" aria-live="polite"></strong>
+    <div class="actions">
+      <a id="full" href="images/field.jpg">Open JPG</a>
+      <button id="prev" type="button" aria-label="Previous image"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button id="next" type="button" aria-label="Next image"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button id="close" type="button" aria-label="Close gallery" autofocus><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+    </div>
+  </div>
+  <img alt="">
+</dialog>
+<script>
+  for (const frame of document.querySelectorAll('.compare')) {
+    const input = frame.querySelector('input');
+    const [left, right] = frame.parentElement.querySelectorAll('figcaption a');
+    document.getElementById(input.getAttribute('aria-describedby')).hidden = false;
+    input.hidden = false;
+    function update() {
+      const amount = input.valueAsNumber;
+      frame.style.setProperty('--divide', amount + '%');
+      input.setAttribute('aria-valuetext', amount + '% ' + left.textContent + ', ' + (100 - amount) + '% ' + right.textContent);
+    }
+    input.addEventListener('input', update);
+    update();
+  }
+
+  const viewer = document.getElementById('lightbox');
+  if (typeof viewer.showModal === 'function') {
+    const photos = Array.from(document.querySelectorAll('.photo'));
+    const image = viewer.querySelector('img');
+    const full = document.getElementById('full');
+    const title = document.getElementById('lightbox-title');
+    let current = 0;
+    function show(i) {
+      current = (i + photos.length) % photos.length;
+      const item = photos[current];
+      const label = item.parentElement.querySelector('figcaption strong');
+      title.textContent = label ? label.textContent + ' · 1440p study preview' : 'Meadow · 4K render preview';
+      image.alt = item.querySelector('img').alt;
+      full.href = image.src = item.href;
+    }
+    photos.forEach((link, index) => {
+      for (const anchor of link.parentElement.querySelectorAll('.photo, .open-art')) {
+        anchor.setAttribute('aria-haspopup', 'dialog');
+        anchor.addEventListener('click', event => {
+          if (event.ctrlKey || event.shiftKey || event.altKey || event.metaKey) return;
+          event.preventDefault();
+          show(index);
+          viewer.showModal();
+        });
+      }
+    });
+    document.getElementById('prev').addEventListener('click', () => show(current - 1));
+    document.getElementById('next').addEventListener('click', () => show(current + 1));
+    document.getElementById('close').addEventListener('click', () => viewer.close());
+    viewer.addEventListener('keydown', event => {
+      if (event.key === 'ArrowRight') show(current + 1);
+      if (event.key === 'ArrowLeft') show(current - 1);
+    });
+    viewer.addEventListener('click', event => {
+      if (event.target === viewer) viewer.close();
+    });
+  }
+</script>
+</body>
+</html>

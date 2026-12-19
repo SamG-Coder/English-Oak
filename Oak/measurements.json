@@ -1,0 +1,73 @@
+{
+  "height_above_ground_m": 11.442,
+  "crown_spread_xz_m": [
+    15.7343,
+    17.0044
+  ],
+  "bole_area_equivalent_dbh_m": 1.1079,
+  "scaffold_limbs": 26,
+  "first_limb_centre_height_m": 2.2213,
+  "leaves": {
+    "count": 189731,
+    "lamina_midrib_mm": {
+      "min": 66.43,
+      "mean": 116.175,
+      "max": 201.606
+    },
+    "petiole_mm": {
+      "min": 4.557,
+      "mean": 7.618,
+      "max": 12.446
+    },
+    "one_sided_area_cm2": {
+      "min": 17.978,
+      "mean": 57.0,
+      "max": 164.777
+    },
+    "total_one_sided_m2": 1081.46,
+    "width_at_widest_atlas_row_mm": {
+      "min": 40.315,
+      "mean": 74.231,
+      "max": 125.917
+    },
+    "lobes_per_side": [
+      5,
+      6
+    ]
+  },
+  "acorns": {
+    "count": 88,
+    "singles": 28,
+    "pairs": 30,
+    "cup_base_to_tip_mm": {
+      "min": 20.062,
+      "mean": 25.237,
+      "max": 30.819
+    },
+    "cup_height_mm": {
+      "min": 5.713,
+      "mean": 7.186,
+      "max": 8.776
+    },
+    "cup_diameter_mm": {
+      "min": 12.561,
+      "mean": 14.979,
+      "max": 17.892
+    },
+    "nut_diameter_mm": {
+      "min": 11.769,
+      "mean": 14.314,
+      "max": 17.373
+    },
+    "cup_share": {
+      "min": 0.285,
+      "mean": 0.285,
+      "max": 0.285
+    },
+    "stalk_path_to_fruit_mm": {
+      "min": 45.863,
+      "mean": 67.052,
+      "max": 84.52
+    }
+  }
+}

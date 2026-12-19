@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>English Oak · 360° inspection · TreeGen Native</title>
+<meta name="description" content="Turn the English Oak through 81 camera positions, inspect the roots and crown and download 4K Cycles renders of the procedural tree.">
+<meta name="theme-color" content="#f7f6ee">
+<style>
+  :root {
+    --paper: #f7f6ee;
+    --ink: #172d23;
+    --muted: #536050;
+    --olive: #526735;
+    --rule: #c6cebe;
+    --wash: #e7eada;
+    --serif: Georgia, "Times New Roman", serif;
+    --edge: clamp(20px, 4.4vw, 84px);
+  }
+  * { box-sizing: border-box }
+  [hidden] { display: none !important }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.5 "Segoe UI", system-ui, sans-serif }
+  ::selection { background: #d5e5ae; color: #122417 }
+  h1,h2,p,figure { margin: 0 }
+  a,button,input { -webkit-tap-highlight-color: transparent }
+  button { cursor: pointer; padding: 0; border: none; font: inherit; background: transparent; color: inherit }
+  a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .24em }
+  button:disabled { opacity: .36; cursor: default }
+  :focus-visible { outline: 3px solid var(--olive); outline-offset: 4px }
+  svg { display: block; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round }
+  .wrap { width: min(100% - 2 * var(--edge), 1660px); margin-inline: auto }
+  .row,header,nav,.brand,.ring,.tools,.readout,.action,.stepper,.button { display: flex; align-items: center }
+  header,.row,.ring,.tools { justify-content: space-between }
+  header { padding-block: 16px; gap: 10px; border-bottom: 1px solid var(--rule) }
+  .brand { gap: 10px; font: 24px var(--serif); letter-spacing: -.04em; text-decoration: none }
+  nav { gap: clamp(18px, 2.65vw, 48px) }
+  nav a { gap: 5px; font-size: 15px; font-weight: 600; text-decoration: none; min-height: 40px }
+  main {
+    display: grid;
+    grid-template-columns: clamp(222px, 19vw, 300px) minmax(0,1fr);
+    grid-template-areas: "title photo" "menu photo" ". photo";
+    column-gap: clamp(36px, 4.5vw, 88px);
+    grid-template-rows: auto auto 1fr;
+    padding-block: clamp(24px, 3.4vh, 52px) 36px;
+  }
+  .title { grid-area: title }
+  .eyebrow,.group h2 { color: var(--olive); font-size: 11px; font-weight: 650; text-transform: uppercase; letter-spacing: .14em }
+  h1 { font: 400 clamp(54px, 5.6vw, 92px)/.94 var(--serif); letter-spacing: -.055em; margin: 14px 0 8px }
+  h1 span { display: block; color: var(--olive); font-style: italic }
+  .eyebrow::before { content: ""; display: inline-block; width: 22px; height: 1px; background: currentColor; vertical-align: .32em; margin-right: 9px }
+  .summary { color: var(--muted); font-size: 14px }
+  .menu { grid-area: menu }
+  .group { margin-top: clamp(16px, 2.6vh, 32px) }
+  .group h2 { margin-bottom: 7px }
+  .ring { gap: 12px; width: 100%; padding: 0 13px; min-height: clamp(40px, 5.1vh, 53px); border-bottom: 1px solid var(--rule); font-size: 15px; text-align: left }
+  .ring span { opacity: .76; font-size: 12px; font-variant-numeric: tabular-nums }
+  .ring[aria-pressed="true"],.button.primary { background: var(--ink); color: var(--paper); border-color: var(--ink) }
+  .viewer { grid-area: photo; min-width: 0; width: 100%; max-width: max(796px, calc((100svh - 284px) * 16 / 9)); justify-self: center }
+  .caption { gap: 5px 16px; flex-wrap: wrap; margin-bottom: 12px }
+  .caption h2 { font: 400 clamp(25px, 2vw, 34px)/1.16 var(--serif); letter-spacing: -.03em }
+  .readout { gap: 12px; margin-left: auto; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums }
+  .readout > span + span { border-left: 1px solid var(--rule); padding-left: 12px }
+  .bearing { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: var(--ink) }
+  #angle { min-width: 54px; text-align: right }
+  #dial { width: 27px; height: 27px; stroke-width: 1.3; color: var(--olive) }
+  #dial .ticks { stroke-opacity: .62 }
+  #marker { transform-origin: 16px 16px }
+  .viewport:focus-visible { outline-offset: 3px }
+  .viewport {
+    isolation: isolate; position: relative; overflow: hidden; width: 100%; aspect-ratio: 16/9; background: #c3c4c0;
+    user-select: none; -webkit-user-select: none; cursor: grab; touch-action: pan-y pinch-zoom;
+  }
+  .viewport.overhead { cursor: zoom-in }
+  .viewport.enlarged { cursor: move; touch-action: pinch-zoom }
+  .viewport.dragging { cursor: grabbing }
+  #image { display: block; width: 100%; height: 100%; position: absolute; inset: 0; pointer-events: none }
+  .enlarged #image { width: 3840px; height: 2160px }
+  #notice { position: absolute; left: 12px; bottom: 12px; max-width: calc(100% - 24px); background: var(--paper); padding: 6px 12px; color: var(--ink); font-size: 13px; pointer-events: none }
+  .viewport[aria-busy="true"] #notice { background: var(--ink); color: var(--paper) }
+  .tools { gap: 12px 22px; margin-top: 12px; flex-wrap: wrap }
+  .stepper { flex: 1; min-width: 275px; gap: 10px }
+  .stepper button { display: grid; place-items: center; width: 44px; height: 44px; flex: none }
+  .stepper input { min-width: 42px; height: 44px; width: 100%; margin: 0; accent-color: var(--ink); cursor: ew-resize }
+  .stepper input:disabled { cursor: default }
+  .stepper input { flex: 1 1 0% }
+  #count { white-space: nowrap; font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--muted) }
+  .action { gap: 8px }
+  .button { min-height: 44px; justify-content: center; gap: 9px; font-size: 14px; font-weight: 600; border: 1px solid var(--rule); padding: 0 14px; text-decoration: none }
+  .button[aria-pressed="true"] { background: var(--wash); border-color: var(--olive) }
+  .help { font-size: 14px; color: var(--muted); margin-top: 11px }
+  footer { padding-block: 16px 30px; border-top: 1px solid var(--rule); font-size: 13px; color: var(--muted); gap: 8px 22px; flex-wrap: wrap }
+  footer strong { color: var(--ink); font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums }
+  footer .files { display: flex; flex-wrap: wrap; gap: 6px 19px }
+  footer .files a { display: inline-flex; align-items: center; min-height: 32px }
+  .stepper button, .button, .ring { touch-action: manipulation }
+  .stepper button:active:not(:disabled) { background: var(--wash) }
+  @media (prefers-reduced-motion: no-preference) {
+    .ring, .button, .stepper button { transition: background-color 110ms ease, color 110ms ease }
+  }
+  @media (hover:hover) {
+    nav a:hover, .brand:hover, footer a:hover { color: var(--olive) }
+    nav a:hover { text-decoration: underline }
+    .ring[aria-pressed="false"]:hover,.stepper button:enabled:hover,.button:not(.primary):hover { background: var(--wash) }
+    .button.primary:hover { background: var(--olive) }
+  }
+  @media (max-width: 940px) {
+    main { grid-template-columns: minmax(0,1fr); grid-template-areas: "title" "photo" "menu"; row-gap: 16px; padding-top: 18px }
+    h1 { font-size: clamp(42px,7vw,60px); margin: 5px 0 6px }
+    h1 span { display: inline }
+    .viewer { max-width: none }
+    .menu { display: grid; grid-template-columns: 4fr 3fr; gap: 16px }
+    .group { margin-top: 4px; display: flex; gap: 3px; flex-wrap: wrap }
+    .group h2 { width: 100%; margin-bottom: 4px }
+    .ring { justify-content: center; flex: 1; min-height: 44px; padding: 0 5px; text-align: center; font-size: 14px }
+    .ring span { display: none }
+  }
+  @media (max-width: 760px) {
+    header { padding-block: 9px; flex-wrap: wrap }
+    .brand { font-size: 19px; gap: 5px }
+    .brand svg { width: 23px }
+    nav { gap: 12px }
+    nav a { font-size: 13px }
+    .full { display: none }
+    .caption h2 { font-size: 22px }
+    .readout { font-size: 13px; gap: 8px }
+    .readout > span + span { padding-left: 8px }
+    .bearing { gap: 5px }
+    #angle { min-width: 0 }
+    #dial { width: 21px; height: 21px }
+    .viewport { width: calc(100% + 2 * var(--edge)); margin-inline: calc(-1 * var(--edge)) }
+    .caption { margin-bottom: 8px; column-gap: 6px }
+    .tools { margin-top: 5px; row-gap: 3px }
+    .stepper { flex-basis: 100%; min-width: 0; gap: 6px }
+    .action { width: 100% }
+    .button { flex: 1; padding: 0 6px; font-size: 13px; gap: 6px }
+    .help { margin-top: 9px; font-size: 13px }
+    .menu { grid-template-columns: minmax(0,1fr); gap: 10px }
+    .group { flex-wrap: nowrap; display: grid; grid-template-columns: repeat(4,minmax(0,1fr)) }
+    .group + .group { grid-template-columns: repeat(3,minmax(0,1fr)) }
+    .group h2 { grid-column: 1 / -1 }
+    .ring { font-size: 13px; padding-inline: 2px; line-height: 1.22 }
+    .group h2 { margin-bottom: 2px }
+    footer .files { flex-basis: 100%; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 2px 10px }
+    footer .files a { min-height: 44px }
+  }
+  @media (max-width: 370px) {
+    :root { --edge: 12px }
+    .brand { font-size: 17px }
+    nav { gap: 10px }
+    .readout { gap: 6px }
+    .ring { font-size: 12px }
+    .button { gap: 5px }
+    .stepper button { width: 40px }
+    #count { font-size: 13px }
+  }
+  @media (max-height: 540px) and (orientation:landscape) {
+    header { padding-block: 2px }
+    main { row-gap: 10px; padding-top: 12px }
+    .title { display: flex; gap: 10px 20px; align-items: baseline; flex-wrap: wrap }
+    .eyebrow { display: none }
+    h1 { font-size: 28px; margin: 0 }
+    h1 span { display: inline }
+    .viewport { width: 100%; margin-inline: 0 }
+    .viewer { max-width: max(430px, calc((100svh - 135px) * 16 / 9)) }
+    .tools { gap: 4px 12px; margin-top: 4px }
+    .stepper { flex: 1 1 180px; min-width: 0; gap: 2px }
+    .stepper button { width: 36px }
+    .action { width: auto }
+    .button { flex: none; font-size: 12px; padding: 0 7px; gap: 4px }
+    .caption { margin-bottom: 6px }
+    .caption h2 { font-size: 23px }
+  }
+</style>
+</head>
+<body>
+<header class="wrap">
+  <a class="brand" href="../index.html">
+    <svg viewBox="0 0 40 42" width="32" height="34" aria-hidden="true">
+      <g transform="rotate(28 20 21)">
+        <path d="M20 36c-4-4-8-3-10-7-2-4 4-3 2-6-1-2-7-3-6-8 1-4 7 2 7-1 0-4-5-7 0-9 3-1 4 3 5 1 1-1 2-5 5-4 4 2 0 8 2 8 2 1 4-4 7-1 3 4-5 8-4 10 2 1 6-2 6 2 1 4-8 5-8 7 0 2 5-1 4 2-1 4-7 3-10 6Z" fill="#d8e1ba"/>
+        <path d="M19 41Q21 26 20 10m0 11-5-4m5 11 7-6m-7 9-5-4m5-13 2-2"/>
+      </g>
+    </svg>
+    TreeGen Native
+  </a>
+  <nav aria-label="Gallery">
+    <a class="row" href="../index.html">Gallery</a>
+    <a class="row" href="../images/field.jpg" target="_blank" rel="noopener">Meadow
+      <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg>
+    </a>
+  </nav>
+</header>
+<main class="wrap">
+  <div class="title">
+    <p class="eyebrow">Seed 5221 &nbsp; / &nbsp; 360° inspection</p>
+    <h1>English <span>Oak</span></h1>
+    <p class="summary">81 camera positions in Blender Cycles</p>
+  </div>
+  <figure class="viewer" aria-label="Interactive English Oak viewer">
+    <figcaption class="row caption" aria-live="polite" aria-atomic="true">
+      <h2 id="heading">Eye level</h2>
+      <div class="readout">
+        <span id="height">1.62 m <span class="full">above ground</span></span>
+        <span class="bearing" title="Camera bearing around the tree">
+          <svg id="dial" viewBox="0 0 32 32" aria-hidden="true">
+            <circle class="ticks" cx="16" cy="16" r="11.5"/>
+            <path class="ticks" d="M16 8V5m8 11h3M16 24v3M8 16H5"/>
+            <circle cx="16" cy="16" r="2" fill="currentColor"/>
+            <g id="marker"><path d="M16 19v8"/><circle cx="16" cy="27.5" r="2.8" fill="currentColor"/></g>
+          </svg>
+          <span id="angle">0°</span>
+        </span>
+      </div>
+    </figcaption>
+    <div class="viewport" id="view" tabindex="0" role="group" aria-label="Drag to rotate the camera. Press Enter to inspect detail." aria-describedby="help">
+      <img id="image" src="preview/eye_00.jpg" width="1280" height="720" fetchpriority="high" alt="English Oak at eye level" draggable="false">
+      <span hidden id="notice" role="status"></span>
+    </div>
+    <div class="tools">
+      <div class="stepper">
+        <button id="prev" aria-label="Previous angle" title="Previous angle (←)">
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="m10 5-7 7 7 7M3 12h18"/></svg>
+        </button>
+        <input type="range" id="track" min="0" max="23" value="0" aria-label="Camera position">
+        <span id="count">01 / 24</span>
+        <button id="next" aria-label="Next angle" title="Next angle (→)">
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="m14 5 7 7-7 7M21 12H3"/></svg>
+        </button>
+      </div>
+      <div class="action">
+        <button class="button" id="zoom" aria-pressed="false" title="Toggle detail view">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6"/><path id="plus" d="M10 7v6"/></svg>
+          <span id="zoom-label">Inspect 1:1</span>
+        </button>
+        <a class="button primary" id="original" href="https://github.com/SamG-Coder/English-Oak/releases/download/v1.0.0/eye_00.png" target="_blank" rel="noopener">Download 4K
+          <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg>
+        </a>
+      </div>
+    </div>
+    <p class="help" id="help">Drag or use the arrow keys to orbit. Select a point on the image to inspect it at full resolution.</p>
+    <noscript><p>Enable JavaScript to switch camera positions. The 4K links open without it.</p></noscript>
+  </figure>
+  <div class="menu">
+    <section class="group" aria-labelledby="outside">
+      <h2 id="outside">Whole tree</h2>
+      <button class="ring" data-ring="eye" aria-pressed="true">Eye level <span>24</span></button>
+      <button class="ring" data-ring="high" aria-pressed="false">Elevated <span>16</span></button>
+      <button class="ring" data-ring="crown" aria-pressed="false">Crown <span>8</span></button>
+      <button class="ring" data-ring="zenith" aria-pressed="false">Overhead <span>1</span></button>
+    </section>
+    <section class="group" aria-labelledby="inside">
+      <h2 id="inside">Close views</h2>
+      <button class="ring" data-ring="roots" aria-pressed="false">Roots <span>12</span></button>
+      <button class="ring" data-ring="forks" aria-pressed="false">Branch forks <span>12</span></button>
+      <button class="ring" data-ring="up" aria-pressed="false">Looking up <span>8</span></button>
+    </section>
+  </div>
+</main>
+<footer class="wrap row">
+  <span>3840 × 2160 &nbsp; / &nbsp; <a id="station" href="#eye_00">eye_00</a></span>
+  <p>In Blender, open <strong>Inspection</strong> and jump to <strong>frame <span id="frame">1</span></strong>.</p>
+  <div class="files">
+    <a href="https://github.com/SamG-Coder/English-Oak/releases/download/v1.0.0/English-Oak.blend" download>Blender scene</a>
+    <a href="https://github.com/SamG-Coder/English-Oak/releases/download/v1.0.0/English-Oak.glb" download>Tree · GLB</a>
+    <a href="frames.csv" download>Frames · CSV</a>
+    <a id="metadata" href="eye.json" target="_blank" rel="noopener">Cameras · JSON</a>
+  </div>
+</footer>
+<script>
+'use strict';
+const release = 'https://github.com/SamG-Coder/English-Oak/releases/download/v1.0.0/';
+const originalURL = stem => release + stem + '.png';
+// First frame for each camera set in frames.csv.
+const firstFrame = { eye: 1, high: 25, crown: 41, zenith: 49, roots: 50, forks: 62, up: 74 };
+// Each set uses the station count, first azimuth and camera height in hero/sweep.py.
+const sets = {
+  eye:    { name: 'Eye level',    n: 24, start: 0,     z: 1.62 },
+  high:   { name: 'Elevated',     n: 16, start: 11.25, z: 28.5 },
+  crown:  { name: 'Crown',        n: 8,  start: 0,     z: 37.5 },
+  zenith: { name: 'Overhead',     n: 1,  start: 0,     z: 40   },
+  roots:  { name: 'Roots',        n: 12, start: 0,     z: 1.02 },
+  forks:  { name: 'Branch forks', n: 12, start: 0,     z: 1.27 },
+  up:     { name: 'Looking up',   n: 8,  start: 22.5,  z: .65  }
+};
+const wrap = (v, n) => ((v % n) + n) % n;
+const pad = n => String(n).padStart(2, '0');
+const angle = (id, slot) => sets[id].start + 360 * slot / sets[id].n;
+const nearest = (id, deg) => wrap(Math.round((deg - sets[id].start) * sets[id].n / 360), sets[id].n);
+const filename = (id, slot) => id + '_' + pad(slot);
+const $ = id => document.getElementById(id);
+const view = $('view'), image = $('image'), track = $('track'), rings = document.querySelectorAll('[data-ring]');
+let ring = 'eye', index = 0, bearing = 0, zoomed = false, gesture = null;
+let x = 0, y = 0, generation = 0, progressTimer;
+const clamp = (v, low, high) => Math.max(low, Math.min(v, high));
+const previews = new Map();
+
+function warmNeighbours() {
+  // Keep a small window of decoded previews. Full-size PNGs load only on demand.
+  const n = sets[ring].n;
+  const wanted = new Set();
+  const neighbours = navigator.connection?.saveData ? [0] : [0, 1, -1, 2, -2];
+  for (const d of neighbours) {
+    const url = 'preview/' + filename(ring, wrap(index+d, n)) + '.jpg';
+    wanted.add(url);
+    if (!previews.has(url)) {
+      const proxy = new Image();
+      proxy.decoding = 'async';
+      proxy.fetchPriority = 'low';
+      proxy.src = url;
+      previews.set(url, proxy);
+    }
+  }
+  for (const key of previews.keys()) if (!wanted.has(key)) previews.delete(key);
+}
+
+function pan(left, top) {
+  x = clamp(left, view.clientWidth - 3840, 0);
+  y = clamp(top, view.clientHeight - 2160, 0);
+  image.style.transform = zoomed ? 'translate(' + x + 'px,' + y + 'px)' : '';
+}
+
+let detailTimer, pendingDetail;
+function load(stem) {
+  // Never race an old frame against an angle selected later. Cancel pending
+  // release downloads when rotating quickly while examining a close-up.
+  const token = ++generation, notice = $('notice');
+  clearTimeout(progressTimer);
+  clearTimeout(detailTimer);
+  if (pendingDetail) {
+    pendingDetail.onload = pendingDetail.onerror = null;
+    pendingDetail.removeAttribute('src');
+    pendingDetail = null;
+  }
+  notice.hidden = true;
+  view.setAttribute('aria-busy','true');
+  const proxy = 'preview/' + stem + '.jpg';
+  const full = originalURL(stem);
+  function status(message) {
+    clearTimeout(progressTimer);
+    view.setAttribute('aria-busy','false');
+    notice.textContent = message;
+    notice.hidden = !message;
+  }
+  progressTimer = setTimeout(() => {
+    notice.textContent = zoomed ? 'Loading 4K detail…' : 'Loading view…';
+    notice.hidden = false;
+  }, 220);
+
+  const thumb = previews.get(proxy) || new Image();
+  let fullReady = false, fullError = false, thumbError = false;
+  function useThumb() {
+    if (token !== generation || fullReady) return;
+    image.src = thumb.src;
+    image.hidden = false;
+    if (!zoomed) {
+      status('');
+      warmNeighbours();
+    } else if (fullError) status('Showing a preview. Use Download 4K for the PNG.');
+  }
+  thumb.onload = useThumb;
+  thumb.onerror = () => {
+    if (token !== generation || fullReady) return;
+    thumbError = true;
+    previews.delete(proxy);
+    image.hidden = true;
+    if (!zoomed || fullError) status('Preview unavailable. Try Download 4K or another angle.');
+  };
+  thumb.fetchPriority = 'high';
+  if (!thumb.src) {
+    // Do not keep thumbnails for every intermediate drag in memory.
+    if (previews.size >= 7) previews.delete(previews.keys().next().value);
+    previews.set(proxy,thumb);
+    thumb.src = proxy;
+  } else if (thumb.complete) {
+    if (thumb.naturalWidth) useThumb();
+    else thumb.onerror();
+  }
+
+  if (!zoomed) return;
+  // Wait for the user to settle on a station before loading its large PNG.
+  detailTimer = setTimeout(() => {
+    if (token !== generation) return;
+    const detail = new Image();
+    pendingDetail = detail;
+    detail.onload = () => {
+      if (token !== generation) return;
+      pendingDetail = null;
+      fullReady = true;
+      image.src = full;
+      image.hidden = false;
+      status('');
+    };
+    detail.onerror = () => {
+      if (token !== generation) return;
+      pendingDetail = null;
+      fullError = true;
+      status(thumbError ? 'Image unavailable. Try another angle.' : 'Showing a preview. Use Download 4K for the PNG.');
+    };
+    detail.src = full;
+  }, 135);
+}
+
+function show() {
+  const data = sets[ring], stem = filename(ring,index), overhead = data.n === 1;
+  const direction = overhead ? 'Vertical' : angle(ring,index) + '°';
+  $('heading').textContent = data.name;
+  $('height').firstChild.nodeValue = data.z + ' m ';
+  $('angle').textContent = direction;
+  $('marker').style.display = overhead ? 'none' : '';
+  $('marker').style.transform = 'rotate(' + -angle(ring,index) + 'deg)';
+  $('count').textContent = pad(index+1) + ' / ' + pad(data.n);
+  $('prev').disabled = $('next').disabled = track.disabled = overhead;
+  track.max = data.n - 1;
+  track.value = index;
+  track.setAttribute('aria-valuetext', (index+1) + ' of ' + data.n + ', ' + direction);
+  for (const button of rings) button.setAttribute('aria-pressed', String(button.dataset.ring === ring));
+  view.classList.toggle('overhead', overhead);
+  view.classList.toggle('enlarged', zoomed);
+  $('zoom').setAttribute('aria-pressed', String(zoomed));
+  $('zoom-label').textContent = zoomed ? 'Fit to view' : 'Inspect 1:1';
+  $('plus').style.display = zoomed ? 'none' : '';
+  $('original').href = originalURL(stem);
+  $('station').href = '#' + stem;
+  $('station').textContent = stem;
+  $('frame').textContent = firstFrame[ring] + index;
+  $('metadata').href = ring + '.json';
+  $('help').textContent = zoomed
+    ? 'Drag to pan the 4K image. Select the image or press Escape to fit it to the viewer.'
+    : overhead ? 'The overhead camera looks straight down. Select a point to inspect it at full resolution.'
+    : 'Drag or use the arrow keys to orbit. Select a point on the image to inspect it at full resolution.';
+  image.alt = 'English Oak, ' + data.name.toLowerCase() + ', ' + direction;
+  pan(x,y);
+  load(stem);
+  if (location.hash !== '#' + stem) {
+    try { history.replaceState(null, '', '#' + stem); }
+    catch { /* A local viewer may disallow history updates. The station link still works. */ }
+  }
+}
+
+function turn(slot) {
+  const next = wrap(slot,sets[ring].n);
+  if (next === index) return;
+  index = next;
+  bearing = angle(ring,index);
+  show();
+}
+
+function changeRing(id) {
+  if (id === ring) return;
+  ring = id;
+  // Retain the requested bearing through coarser increments and the single zenith.
+  index = nearest(ring,bearing);
+  zoomed = false;
+  show();
+}
+
+function zoom(u=.5,v=.5) {
+  zoomed = !zoomed;
+  if (zoomed) {
+    x = view.clientWidth/2 - u*3840;
+    y = view.clientHeight/2 - v*2160;
+  }
+  show();
+}
+
+function fromLink() {
+  const m = /^#([a-z]+)_(\d{2})$/.exec(location.hash);
+  if (m && Object.hasOwn(sets,m[1]) && Number(m[2]) < sets[m[1]].n) {
+    ring = m[1];
+    index = Number(m[2]);
+    bearing = angle(ring,index);
+    zoomed = false;
+  }
+  show();
+}
+
+for (const button of rings) button.addEventListener('click', () => changeRing(button.dataset.ring));
+$('prev').addEventListener('click', () => turn(index-1));
+$('next').addEventListener('click', () => turn(index+1));
+$('zoom').addEventListener('click', () => zoom());
+track.addEventListener('input', () => turn(track.valueAsNumber));
+window.addEventListener('resize', () => pan(x,y));
+window.addEventListener('hashchange', fromLink);
+document.addEventListener('keydown', event => {
+  if (event.altKey || event.ctrlKey || event.metaKey) return;
+  if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') turn(index + (event.key === 'ArrowRight' ? 1 : -1));
+  else if (event.key === 'Home') turn(0);
+  else if (event.key === 'End') turn(sets[ring].n-1);
+  else if (event.key === 'Escape' && zoomed) zoom();
+  else if (event.target === view && (event.key === 'Enter' || event.key === ' ')) zoom();
+  else return;
+  event.preventDefault();
+});
+
+view.addEventListener('pointerdown', event => {
+  if (!event.isPrimary || event.button !== 0) return;
+  view.setPointerCapture(event.pointerId);
+  gesture = { id:event.pointerId, x:event.clientX, y:event.clientY, slot:index, left:x, top:y, moved:false };
+});
+view.addEventListener('pointermove', event => {
+  if (!gesture || gesture.id !== event.pointerId) return;
+  const dx = event.clientX-gesture.x, dy = event.clientY-gesture.y;
+  if (!gesture.moved && Math.hypot(dx,dy) < 5) return;
+  gesture.moved = true;
+  view.classList.add('dragging');
+  if (zoomed) pan(gesture.left+dx,gesture.top+dy);
+  else {
+    const pixels = Math.max(18, view.clientWidth / sets[ring].n);
+    turn(gesture.slot - Math.round(dx/pixels));
+  }
+});
+function finish(event) {
+  if (!gesture || gesture.id !== event.pointerId) return;
+  const tap = event.type === 'pointerup' && !gesture.moved;
+  gesture = null;
+  view.classList.remove('dragging');
+  if (tap) {
+    const rect = view.getBoundingClientRect();
+    zoom((event.clientX-rect.left)/rect.width, (event.clientY-rect.top)/rect.height);
+  }
+}
+for (const name of ['pointerup','pointercancel','lostpointercapture']) view.addEventListener(name, finish);
+fromLink();
+</script>
+</body>
+</html>

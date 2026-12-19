@@ -1,0 +1,43 @@
+{
+  "species": "English Oak",
+  "recipe": {
+    "seed": 5221,
+    "habit": "old",
+    "height": 10.8,
+    "radius": 0.41,
+    "branches": 26,
+    "forks": 10,
+    "flare": 0.59,
+    "start": 0.24,
+    "surfaceRoots": 0.77,
+    "density": 1.65,
+    "leafSize": 0.128,
+    "leafSpacing": 0.76,
+    "bend": 0.98,
+    "lean": 0.042,
+    "twist": 1.04,
+    "spread": 0.555,
+    "lift": 0.52,
+    "irregularity": 0.88,
+    "ringRes": 2,
+    "curveRes": 2,
+    "barkScale": 1.29,
+    "resolution": 0
+  },
+  "native_leaves": 83862,
+  "leaves": 189731,
+  "vertices": 5906088,
+  "triangles": 7128726,
+  "bounds_m_y_up": [
+    [
+      -8.150931358337402,
+      -0.16335023939609528,
+      -8.624251365661621
+    ],
+    [
+      7.583384037017822,
+      11.442046165466309,
+      8.380166053771973
+    ]
+  ]
+}
